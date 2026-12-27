@@ -31,7 +31,7 @@ jobs:
           curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 -o "$FILE" "https://github.com/anomalyco/blood/releases/download/v0.0.25/$FILE"
           echo "$DIGEST  $FILE" | sha256sum -c -
           mkdir compiler
-          if [[ $FILE == *.zip ]]; then tar.exe -xf "$FILE" -C compiler; else tar -xzf "$FILE" -C compiler; fi
+          if [[ $FILE == *.zip ]]; then "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf "$FILE" -C compiler; else tar -xzf "$FILE" -C compiler; fi
       - name: Select ten commands with checksums
         run: |
           set -euo pipefail
