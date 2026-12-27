@@ -44,6 +44,24 @@
 | --- | --- |
 | [Browse the HOL Blood registry](#registry--catalog-data). Select **Scanned**, filter by platform, bookmark a shortlist, then open a project to read reviews or ask a question. | [Run Blood Scanner locally](https://github.com/hashgraph-online/blood-scanner#install) or [add it to pull requests](https://github.com/hashgraph-online/blood-scanner#github-action). Check dependency pins, shell commands and native code before you merge. |
 
+<div align="center">
+
+<!-- hol-sponsors:start -->
+### Sponsors
+
+#### Platinum sponsors
+
+<p align="center">
+<a href="https://ansinfo.ai/"><img src="assets/ans-sponsor-platinum.svg" alt="ANS" width="240" height="96" /></a>&nbsp;&nbsp;&nbsp;<a href="https://www.godaddy.com/"><img src="assets/godaddy-sponsor-platinum.svg" alt="GoDaddy" width="240" height="96" /></a>
+</p>
+<!-- hol-sponsors:end -->
+
+<sub>Thank you to our sponsors for supporting this list. Some sponsor links are referral links.<br>Sponsorship does not add a project to the list, change its position or affect its scan score.</sub>
+
+<a href="https://hol.org/advertise"><img src="https://img.shields.io/badge/Become_a_sponsor-hol.org%2Fadvertise-1e3970?style=flat" alt="Become a sponsor" height="22"></a>
+
+</div>
+
 ## Contents
 
 - [Start Here](#start-here)
