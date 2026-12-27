@@ -20,9 +20,12 @@ on:
     paths:
       - blood.json
       - .github/actions/blood-scanner/**
-      - .github/workflows/scan-catalog.yml
   workflow_dispatch:
     inputs:
+      release_only:
+        description: Check releases without repeating the project scan
+        type: boolean
+        default: false
       validate_only:
         description: Check release records without sending them
         type: boolean
@@ -77,7 +80,7 @@ jobs:
     name: Scan the listed packages
     needs: requests
     # Every project, or only the requested ones when the run was started to look for requests.
-    if: ${{ !cancelled() && (needs.requests.result == 'skipped' || needs.requests.outputs.found == 'true') }}
+    if: ${{ !cancelled() && !inputs.release_only && (needs.requests.result == 'skipped' || needs.requests.outputs.found == 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -160,7 +163,7 @@ jobs:
   plan-releases:
     name: List catalog releases
     needs: requests
-    if: ${{ !cancelled() && (github.event.schedule == '23 5 * * *' || github.event_name == 'workflow_dispatch' || needs.requests.outputs.found == 'true') }}
+    if: ${{ !cancelled() && (github.event.schedule == '23 5 * * *' || inputs.release_only || needs.requests.outputs.found == 'true') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
