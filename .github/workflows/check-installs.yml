@@ -31,7 +31,7 @@ jobs:
           curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 -o "$FILE" "https://github.com/anomalyco/blood/releases/download/v0.0.25/$FILE"
           echo "$DIGEST  $FILE" | sha256sum -c -
           mkdir compiler
-          if [[ $FILE == *.zip ]]; then unzip -q "$FILE" -d compiler; else tar -xzf "$FILE" -C compiler; fi
+          if [[ $FILE == *.zip ]]; then pwsh -NoProfile -NonInteractive -Command 'Expand-Archive -LiteralPath $env:FILE -DestinationPath compiler'; else tar -xzf "$FILE" -C compiler; fi
       - name: Select ten commands with checksums
         run: |
           set -euo pipefail
@@ -51,8 +51,8 @@ jobs:
           while IFS=$'\t' read -r commit hash command; do
             read -ra args <<< "$command"
             name=${command#* --name }; name=${name%% *}
-            dir=$(mktemp -d); printf 'Package { name: "check_install"\n version: "0.1.0" }\n' > "$dir/package.blood"
-            clean=(env -i PATH="$PATH" HOME="$dir" SYSTEMROOT="${SYSTEMROOT:-}" TEMP="$dir" TMP="$dir" BLOOD_PKG_CACHE="$dir/cache" BLOOD_TOOLCHAIN_AUTO=0 GIT_ALLOW_PROTOCOL=https GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0)
+            cache=$(mktemp -d); dir=$(mktemp -d); printf 'Package { name: "check_install"\n version: "0.1.0" }\n' > "$dir/package.blood"
+            clean=(env -i PATH="$PATH" HOME="$dir" SYSTEMROOT="${SYSTEMROOT:-}" TEMP="$dir" TMP="$dir" BLOOD_PKG_CACHE="$cache" BLOOD_TOOLCHAIN_AUTO=0 GIT_ALLOW_PROTOCOL=https GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0)
             if (cd "$dir" && "${clean[@]}" "$bin" "${args[@]:1}" >/dev/null 2>&1 && "${clean[@]}" "$bin" --json pkg info "$name" | jq -e --arg c "$commit" --arg h "$hash" '.source.commit==$c and .source.hash==$h' >/dev/null); then echo "$name $commit passed"; else echo "$name $commit failed"; status=1; fi
           done < commands
           exit "$status"
@@ -65,7 +65,7 @@ jobs:
           changed=$(printf 'blake3:%064d' 0)
           test "$hash" != "$changed"
           args[${#args[@]}-1]=$changed
-          dir=$(mktemp -d); cd "$dir"
+          cache=$(mktemp -d); dir=$(mktemp -d); cd "$dir"
           printf 'Package { name: "check_install"\n version: "0.1.0" }\n' > package.blood
-          if env -i PATH="$PATH" HOME="$dir" SYSTEMROOT="${SYSTEMROOT:-}" TEMP="$dir" TMP="$dir" BLOOD_PKG_CACHE="$dir/cache" BLOOD_TOOLCHAIN_AUTO=0 GIT_ALLOW_PROTOCOL=https GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 "$bin" --json "${args[@]:1}" > result.json 2>&1; then exit 1; fi
+          if env -i PATH="$PATH" HOME="$dir" SYSTEMROOT="${SYSTEMROOT:-}" TEMP="$dir" TMP="$dir" BLOOD_PKG_CACHE="$cache" BLOOD_TOOLCHAIN_AUTO=0 GIT_ALLOW_PROTOCOL=https GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 "$bin" --json "${args[@]:1}" > result.json 2>&1; then exit 1; fi
           jq -e '.ok == false and (.error | startswith("package hash mismatch"))' result.json
