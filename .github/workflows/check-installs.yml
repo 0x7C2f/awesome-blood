@@ -54,7 +54,7 @@ jobs:
             cache=$(mktemp -d); if [[ $RUNNER_OS == Windows ]]; then cache=$(cygpath -w "$cache"); fi
             dir=$(mktemp -d); printf 'Package { name: "check_install"\n version: "0.1.0" }\n' > "$dir/package.blood"
             clean=(env -i PATH="$PATH" HOME="$dir" SYSTEMROOT="${SYSTEMROOT:-}" COMSPEC="${COMSPEC:-}" PATHEXT="${PATHEXT:-}" USERPROFILE="$dir" TEMP="$cache" TMP="$cache" BLOOD_PKG_CACHE="$cache" BLOOD_TOOLCHAIN_AUTO=0 GIT_ALLOW_PROTOCOL=https GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0)
-            if (cd "$dir" && "${clean[@]}" "$bin" "${args[@]:1}" >/dev/null 2>&1 && "${clean[@]}" "$bin" --json pkg info "$name" | jq -e --arg c "$commit" --arg h "$hash" '.source.commit==$c and .source.hash==$h' >/dev/null); then echo "$name $commit passed"; else echo "$name $commit failed"; status=1; fi
+            if (cd "$dir" && "${clean[@]}" "$bin" "${args[@]:1}" >install.log 2>&1 && "${clean[@]}" "$bin" --json pkg info "$name" | jq -e --arg c "$commit" --arg h "$hash" '.source.commit==$c and .source.hash==$h' >/dev/null); then echo "$name $commit passed"; else echo "$name $commit failed"; sed -E 's@([A-Za-z]:)?[/\\][^"]+@<path>@g' "$dir/install.log" | head -c 500 | jq -Rs '{diagnostic:.}'; status=1; fi
           done < commands
           exit "$status"
       - name: Refuse a changed checksum in an empty project
