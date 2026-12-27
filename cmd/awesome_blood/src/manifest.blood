@@ -15,6 +15,30 @@ priv fn read_manifest(path: str) -> std.json.Value needs { std.sys.Fs } fails { 
     blood_resource.read_document(bytes.view_of())?
 }
 
+pub fn versions_validate(words: [str]) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { Usage, Unread, blood_resource.SchemaRefused } {
+    if words.is_empty() { fail Usage { why: "versions validate needs at least one file" } }
+    let schema = blood_resource.Schema.parse(read_file("schema/blood-package-version-v1.schema.json")?)?
+    let status = 0u8
+    for path in words {
+        match try read_manifest(path) {
+            .Ok(document) => {
+                let issues = schema.check(document)
+                if issues.is_empty() {
+                    say("OK: $path")
+                } else {
+                    status = 1
+                    for issue in issues { say_error("$path: ${issue.text()}") }
+                }
+            },
+            .Err(e) => {
+                say_error("$path: ${e.why}")
+                status = 1
+            },
+        }
+    }
+    status
+}
+
 pub fn manifest_validate(words: [str]) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { Usage, blood_resource.SchemaRefused } {
     let options = Options.parse(words, ["--schema"], [])?
     if options.operands.is_empty() { fail Usage { why: "manifest validate needs at least one file" } }
