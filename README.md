@@ -128,6 +128,7 @@ The ecosystem is new, so this list intentionally starts small and authoritative.
 
 ## Compiler & Toolchain
 
+- [Blood Anything](https://github.com/lw-xiong/blood-anything) - CLI that moves code from any language into Blood and verifies each port against the original with replay tests and a gate.
 - [Blood Coding-Agent Skill](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) - Official agent instructions and checked examples for writing, testing, and shipping Blood code.
 - [blood-esp](https://github.com/nskier/blood-esp) - Bare-metal ESP32-C6 (RV32IMAC) toolchain, peripheral access crate, HAL, Wi-Fi/TCP stack, and hardware benchmarks for stock Blood without ESP-IDF or FreeRTOS.
 - [blood-preflight](https://github.com/lestercrafton/blood-preflight) - Cross-version Blood (`0.0.21` to `0.0.25`) compatibility checker, normalized JSON diagnostic adapter, `package.blood` capability auditor, and cross-language parse-error fix-hint engine (pre-alpha, tested on Blood `0.0.21`).
