@@ -138,6 +138,7 @@ The ecosystem is new, so this list intentionally starts small and authoritative.
 ## Standard Library & Packages
 - [amqp.blood](https://github.com/infinitytmbots/amqp.blood) - RabbitMQ and AMQP 0-9-1 client library for Blood language.
 - [aorte](https://github.com/elcoosp/aorte) - CLI experience layer for Blood with man pages, completions, config provenance, and a zero-allocation argv scanner.
+- [Artery](https://github.com/DavideCarvalho/artery) - Batteries-included framework for Blood, with controllers, an ORM, an HTTP server and auth.
 - [batatui](https://github.com/orhun/batatui) - Terminal UI library for Blood, ported from Ratatui.
 - [Blood Native](https://github.com/erkamyaman/blood-native) - Early-alpha library for iOS and Android apps in Blood, drawn with native views through React Native's Fabric renderer and run with Expo.
 - [blood-gtk](https://github.com/nskier/blood-gtk) - GTK4 and Libadwaita bindings, pure-Blood GIR/.ui code generator, and Elm-style declarative UI library for Blood.
