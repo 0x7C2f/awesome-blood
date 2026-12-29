@@ -271,6 +271,7 @@ The ecosystem is new, so this list intentionally starts small and authoritative.
 - [EasyRacer Examples](https://github.com/anomalyco/blood/tree/dev/examples/easyracer) - Fifteen structured-concurrency scenarios implemented with Blood tasks, cancellation, and HTTP.
 - [Everyday API Benchmark Apps](https://github.com/anomalyco/blood/blob/dev/bench/everyday/README.md) - Three offline-tested applications demonstrating ETL, a Todo backend, and webhook ingress with SQLite and HTTP.
 - [Examples Index](https://github.com/anomalyco/blood/blob/dev/examples/README.md) - Curated index of starter programs, standalone examples, and benchmark applications with build instructions.
+- [fondasi-blood-cf](https://github.com/maulanashalihin/fondasi-blood-cf) - Fullstack Blood app (auth, todos/notes, JSON API) compiled to WebAssembly and deployed on Cloudflare Workers with a Durable Object for DO SQLite storage.
 - [Keshi](https://github.com/cloudyonthemic/keshi) - Push-to-talk dictation app for macOS written in Blood with a small Swift layer, using Apple's on-device speech recognition and language model.
 - [Muoi](https://github.com/louishuyng/muoi) - Open-source keyboard launcher for macOS written in Blood, a small Raycast alternative for apps, files, clipboard, notes and extensions.
 - [OpenShelf](https://github.com/Marusame00/OpenShelf) - Self-hosted media server rewritten entirely in Blood, serving files byte-for-byte over HTTP with Range seeking, per-folder sort memory, a web UI and DLNA discovery.
