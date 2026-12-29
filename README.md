@@ -258,6 +258,7 @@ The ecosystem is new, so this list intentionally starts small and authoritative.
 - [Iceblood](https://github.com/nicosuave/iceblood) - Analytical SQL query engine for Apache Iceberg tables on object storage, written in Blood.
 - [Marrow](https://github.com/phren0logy/blood-marrow) - Keyboard-first Linux scratchpad for capturing text, resuming edits and saving drafts to a local inbox.
 - [ninelives-away](https://github.com/Vyeche/NineLives/blob/main/tools/away/README.md) - Read-only report of which kitty terminal tabs finished, failed, or waited for you while you were away, with build steps and tests.
+- [pagola](https://github.com/maulanashalihin/pagola-pdf) - Native Blood CLI that renders HTML templates filled with JSON data into print-ready PDFs through blood-browser, with 14 templates and design playbooks.
 - [Plasmin](https://github.com/ebastos/plasmin) - BitTorrent client with a CLI, background daemon, browser UI, Mainline DHT, and a qBittorrent-compatible Web API v2, written in Blood.
 - [runut](https://github.com/satyakwok/runut) - Finds failed requests in JSON and logfmt logs and groups them by the first problem seen.
 - [switcher](https://github.com/theoryzhenkov/repo.switcher) - Keyboard-driven floating switcher for Zellij sessions, windows, projects, and apps on macOS, built on Ghostty and AeroSpace.
